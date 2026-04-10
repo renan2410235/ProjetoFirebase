@@ -1,0 +1,471 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  color: #f5f5f5;
+  background: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+#app {
+  width: 100%;
+  display: flex;
+  min-height: 100vh;
+  background: #0f172a;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  margin-left: 280px;
+  background: #0f172a;
+}
+
+.topbar {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border-right: 2px solid #14b8a6;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  z-index: 100;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14b8a6;
+  letter-spacing: -0.5px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.topbar .muted {
+  font-size: 12px;
+  color: #8b949e;
+  margin-top: auto;
+  text-align: center;
+  word-break: break-word;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.menu a,
+.menu .linklike {
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 16px;
+  position: relative;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.menu a:hover,
+.menu .linklike:hover {
+  color: #14b8a6;
+  background: rgba(20, 184, 166, 0.15);
+  padding-left: 24px;
+}
+
+.menu a.router-link-active {
+  color: #14b8a6;
+  background: rgba(20, 184, 166, 0.2);
+  border-left: 4px solid #14b8a6;
+  padding-left: 20px;
+  font-weight: 700;
+}
+
+.menu a::after,
+.menu .linklike::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 20px;
+  border-right: 3px solid #14b8a6;
+  transition: width 0.3s ease;
+}
+
+.menu a:hover::after,
+.menu .linklike:hover::after {
+  width: 3px;
+}
+
+.menu .linklike {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.card {
+  background: linear-gradient(135deg, #1e293b 0%, #172339 100%);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+}
+
+.card h1 {
+  font-size: 36px;
+  margin: 0 0 16px 0;
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
+.card h1 i {
+  color: #14b8a6;
+  margin-right: 12px;
+}
+
+.card h3 {
+  font-size: 20px;
+  color: #cbd5e1;
+  font-weight: 600;
+  margin: 32px 0 24px 0;
+  border-bottom: 2px solid #14b8a6;
+  padding-bottom: 12px;
+  width: fit-content;
+}
+
+.card p {
+  line-height: 1.8;
+  margin: 0 0 16px 0;
+  color: #cbd5e1;
+}
+
+.muted {
+  color: #8b949e;
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.field label {
+  font-weight: 500;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.field input {
+  padding: 12px 16px;
+  border: 1.5px solid rgba(20, 184, 166, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+}
+
+.field input::placeholder {
+  color: #64748b;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #0f172a;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(20, 184, 166, 0.3);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(20, 184, 166, 0.5);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: rgba(20, 184, 166, 0.15);
+  color: #14b8a6;
+  box-shadow: 0 0 0 1.5px rgba(20, 184, 166, 0.4);
+}
+
+button.secondary:hover {
+  background: rgba(20, 184, 166, 0.25);
+}
+
+button i {
+  margin-right: 6px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto auto;
+  gap: 12px;
+  margin: 24px 0;
+  align-items: end;
+}
+
+.form-row input {
+  padding: 12px 16px;
+  border: 1.5px solid rgba(20, 184, 166, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+}
+
+.form-row input::placeholder {
+  color: #64748b;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.form-row button {
+  padding: 12px 22px;
+  white-space: nowrap;
+}
+
+.error {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.15);
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  border-left: 4px solid #f87171;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-left: 4px solid #f87171;
+}
+
+@media (max-width: 1024px) {
+  .topbar {
+    width: 240px;
+    padding: 24px 16px;
+    gap: 32px;
+  }
+
+  .layout {
+    margin-left: 240px;
+  }
+
+  .card {
+    padding: 32px;
+    margin: 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .menu a,
+  .menu .linklike {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 2px solid #14b8a6;
+    padding: 16px 20px;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .layout {
+    margin-left: 0;
+  }
+
+  .topbar h2 {
+    font-size: 18px;
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .topbar .muted {
+    font-size: 11px;
+    flex: 1;
+    min-width: 150px;
+    order: 3;
+    margin-top: auto;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: 8px;
+    order: 2;
+    width: 100%;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .menu a,
+  .menu .linklike {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .menu a.router-link-active {
+    border-left: none;
+    border-bottom: 3px solid #14b8a6;
+    padding-left: 12px;
+  }
+
+  .card {
+    padding: 24px;
+    margin: 16px;
+  }
+
+  .card h1 {
+    font-size: 28px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .field input {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  button {
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .topbar h2 {
+    font-size: 16px;
+  }
+
+  .topbar .muted {
+    font-size: 10px;
+  }
+
+  .menu {
+    gap: 4px;
+  }
+
+  .menu a,
+  .menu .linklike {
+    padding: 8px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .menu a i,
+  .menu .linklike i {
+    display: none;
+  }
+
+  .card {
+    padding: 20px;
+    margin: 12px;
+    border-radius: 12px;
+  }
+
+  .card h1 {
+    font-size: 24px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
